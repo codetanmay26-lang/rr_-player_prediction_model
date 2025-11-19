@@ -1,0 +1,37 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Python: Data Loading",
+      "type": "python",
+      "request": "launch",
+      "program": "${workspaceFolder}/scripts/data_loading.py",
+      "args": ["--data-dir", "${workspaceFolder}/data", "--out-dir", "${workspaceFolder}/working"],
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "Python: Train Model",
+      "type": "python",
+      "request": "launch",
+      "program": "${workspaceFolder}/scripts/train_model.py",
+      "args": ["--data-dir", "${workspaceFolder}/working", "--out-dir", "${workspaceFolder}/working"],
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "Python: Optimize Squad",
+      "type": "python",
+      "request": "launch",
+      "program": "${workspaceFolder}/scripts/optimize_squad.py",
+      "args": ["--data-dir", "${workspaceFolder}/working", "--out-dir", "${workspaceFolder}/working", "--purse", "60", "--max_players", "9", "--max_overseas", "4"],
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "Python: Make Submission",
+      "type": "python",
+      "request": "launch",
+      "program": "${workspaceFolder}/scripts/make_submission.py",
+      "args": ["--in", "${workspaceFolder}/working/selected_players.csv", "--out", "${workspaceFolder}/submission", "--team-name", "TeamName"],
+      "console": "integratedTerminal"
+    }
+  ]
+}

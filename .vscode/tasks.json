@@ -1,0 +1,39 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Data Loading",
+      "type": "shell",
+      "command": "python",
+      "args": ["${workspaceFolder}/scripts/data_loading.py", "--data-dir", "${workspaceFolder}/data", "--out-dir", "${workspaceFolder}/working"],
+      "presentation": { "reveal": "always", "panel": "new" }
+    },
+    {
+      "label": "Train Model",
+      "type": "shell",
+      "command": "python",
+      "args": ["${workspaceFolder}/scripts/train_model.py", "--data-dir", "${workspaceFolder}/working", "--out-dir", "${workspaceFolder}/working"],
+      "presentation": { "reveal": "always", "panel": "new" }
+    },
+    {
+      "label": "Optimize Squad",
+      "type": "shell",
+      "command": "python",
+      "args": ["${workspaceFolder}/scripts/optimize_squad.py", "--data-dir", "${workspaceFolder}/working", "--out-dir", "${workspaceFolder}/working", "--purse", "60", "--max_players", "9", "--max_overseas", "4"],
+      "presentation": { "reveal": "always", "panel": "new" }
+    },
+    {
+      "label": "Make Submission",
+      "type": "shell",
+      "command": "python",
+      "args": ["${workspaceFolder}/scripts/make_submission.py", "--in", "${workspaceFolder}/working/selected_players.csv", "--out", "${workspaceFolder}/submission", "--team-name", "TeamName"],
+      "presentation": { "reveal": "always", "panel": "new" }
+    },
+    {
+      "label": "Run Full Pipeline",
+      "dependsOn": ["Data Loading", "Train Model", "Optimize Squad", "Make Submission"],
+      "dependsOrder": "sequence",
+      "presentation": { "reveal": "always", "panel": "shared" }
+    }
+  ]
+}
